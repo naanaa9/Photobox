@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhotoBox Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Welcome -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-bg">
+      <div class="welcome-content">
+        <div class="brand-logo">📸</div>
+        <h1 class="brand-name">PhotoBox Studio</h1>
+        <p class="brand-tagline">Capture your moments, beautifully.</p>
+        <button class="btn-primary" onclick="goToSetup()">Mulai Sesi Foto ✨</button>
+      </div>
+      <div class="floating-emojis">
+        <span>🌟</span><span>💕</span><span>🎉</span><span>✨</span>
+        <span>🌈</span><span>💫</span><span>🎀</span><span>🌸</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Setup -->
+  <div id="screen-setup" class="screen">
+    <div class="setup-container">
+      <h2>Pilih Pengaturan</h2>
+
+      <!-- Jumlah Foto -->
+      <div class="setup-section">
+        <h3>📷 Jumlah Foto</h3>
+        <div class="option-group" id="photo-count-options">
+          <button class="opt-btn active" data-value="4" onclick="selectOption(this, 'photoCount')">4 Foto</button>
+          <button class="opt-btn" data-value="5" onclick="selectOption(this, 'photoCount')">5 Foto</button>
+          <button class="opt-btn" data-value="6" onclick="selectOption(this, 'photoCount')">6 Foto</button>
+        </div>
+      </div>
+
+      <!-- Template Layout -->
+      <div class="setup-section">
+        <h3>🖼️ Template Layout</h3>
+        <div class="template-options" id="template-options">
+          <div class="template-card active" data-value="strip-v" onclick="selectTemplate(this)">
+            <div class="template-preview strip-v-preview">
+              <div></div><div></div><div></div><div></div>
+            </div>
+            <span>Strip Vertikal</span>
+          </div>
+          <div class="template-card" data-value="grid-2x2" onclick="selectTemplate(this)">
+            <div class="template-preview grid-2x2-preview">
+              <div></div><div></div><div></div><div></div>
+            </div>
+            <span>Grid 2×2</span>
+          </div>
+          <div class="template-card" data-value="strip-h" onclick="selectTemplate(this)">
+            <div class="template-preview strip-h-preview">
+              <div></div><div></div><div></div>
+            </div>
+            <span>Strip Horizontal</span>
+          </div>
+          <div class="template-card" data-value="polaroid" onclick="selectTemplate(this)">
+            <div class="template-preview polaroid-preview">
+              <div></div><div></div><div></div><div></div>
+            </div>
+            <span>Polaroid Stack</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="setup-section">
+        <h3>🎨 Filter Warna</h3>
+        <div class="filter-options" id="filter-options">
+          <div class="filter-card active" data-value="none" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#f5f5f5,#ddd)"></div>
+            <span>Normal</span>
+          </div>
+          <div class="filter-card" data-value="grayscale" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#888,#333)"></div>
+            <span>B&W</span>
+          </div>
+          <div class="filter-card" data-value="sepia" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#c8a96e,#8b6340)"></div>
+            <span>Sepia</span>
+          </div>
+          <div class="filter-card" data-value="warm" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#ffb347,#ff6b35)"></div>
+            <span>Warm</span>
+          </div>
+          <div class="filter-card" data-value="cool" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#74b9ff,#0984e3)"></div>
+            <span>Cool</span>
+          </div>
+          <div class="filter-card" data-value="vivid" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#fd79a8,#6c5ce7)"></div>
+            <span>Vivid</span>
+          </div>
+          <div class="filter-card" data-value="vintage" onclick="selectFilter(this)">
+            <div class="filter-preview" style="background: linear-gradient(135deg,#d4a06a,#8e4b2e)"></div>
+            <span>Vintage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame -->
+      <div class="setup-section">
+        <h3>✨ Frame / Border</h3>
+        <div class="option-group" id="frame-options">
+          <button class="opt-btn active" data-value="none" onclick="selectOption(this, 'frame')">Polos</button>
+          <button class="opt-btn" data-value="white" onclick="selectOption(this, 'frame')">🤍 Putih</button>
+          <button class="opt-btn" data-value="pink" onclick="selectOption(this, 'frame')">🩷 Pink</button>
+          <button class="opt-btn" data-value="black" onclick="selectOption(this, 'frame')">🖤 Hitam</button>
+          <button class="opt-btn" data-value="floral" onclick="selectOption(this, 'frame')">🌸 Floral</button>
+          <button class="opt-btn" data-value="stars" onclick="selectOption(this, 'frame')">⭐ Stars</button>
+          <button class="opt-btn" data-value="rainbow" onclick="selectOption(this, 'frame')">🌈 Rainbow</button>
+        </div>
+      </div>
+
+      <!-- Stiker Emot -->
+      <div class="setup-section">
+        <h3>😊 Stiker / Emot</h3>
+        <p class="hint">Bisa ditambahkan saat preview nanti</p>
+        <div class="sticker-preview-list">
+          <span>😄</span><span>🥰</span><span>😎</span><span>🤪</span>
+          <span>😂</span><span>🥳</span><span>💕</span><span>🌟</span>
+          <span>🎉</span><span>🌈</span><span>🔥</span><span>✨</span>
+        </div>
+      </div>
+
+      <div class="setup-actions">
+        <button class="btn-secondary" onclick="goToWelcome()">← Kembali</button>
+        <button class="btn-primary" onclick="startSession()">Mulai Foto 📸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Camera / Shooting -->
+  <div id="screen-camera" class="screen">
+    <div class="camera-container">
+      <div class="camera-top-bar">
+        <div class="progress-info">
+          <span id="photo-progress">Foto 1 dari 4</span>
+          <div class="progress-dots" id="progress-dots"></div>
+        </div>
+        <button class="btn-icon" onclick="stopSession()" title="Batal">✕</button>
+      </div>
+
+      <div class="camera-view-wrapper">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <canvas id="camera-canvas" style="display:none"></canvas>
+
+        <!-- Filter overlay -->
+        <div id="filter-overlay" class="filter-overlay"></div>
+
+        <!-- Flash effect -->
+        <div id="flash-overlay" class="flash-overlay"></div>
+
+        <!-- Countdown display -->
+        <div id="countdown-display" class="countdown-display" style="display:none">
+          <span id="countdown-number">3</span>
+        </div>
+
+        <!-- Foto diambil indicator -->
+        <div id="shot-indicator" class="shot-indicator" style="display:none">📸 Foto diambil!</div>
+      </div>
+
+      <div class="camera-controls">
+        <div class="thumbnail-strip" id="thumbnail-strip"></div>
+        <button class="btn-capture" id="btn-capture" onclick="startCountdown()">
+          <span class="capture-inner">📸</span>
+        </button>
+        <div class="camera-hints">
+          <span id="camera-hint">Klik tombol untuk mulai countdown</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Preview & Edit -->
+  <div id="screen-preview" class="screen">
+    <div class="preview-container">
+      <h2>🎨 Edit & Preview</h2>
+
+      <div class="preview-layout">
+        <!-- Canvas hasil -->
+        <div class="preview-canvas-wrap">
+          <canvas id="result-canvas"></canvas>
+        </div>
+
+        <!-- Panel edit -->
+        <div class="preview-panel">
+
+          <!-- Sticker toolbar -->
+          <div class="panel-section">
+            <h4>😊 Tambah Stiker</h4>
+            <div class="sticker-grid" id="sticker-grid"></div>
+          </div>
+
+          <!-- Teks -->
+          <div class="panel-section">
+            <h4>✏️ Tambah Teks</h4>
+            <div class="text-input-row">
+              <input type="text" id="text-input" placeholder="Ketik sesuatu..." maxlength="30" />
+              <input type="color" id="text-color" value="#ffffff" />
+              <button onclick="addTextOverlay()">+</button>
+            </div>
+          </div>
+
+          <!-- Aktif overlays list -->
+          <div class="panel-section" id="overlay-list-section" style="display:none">
+            <h4>📋 Overlays</h4>
+            <ul id="overlay-list"></ul>
+          </div>
+
+          <div class="preview-actions">
+            <button class="btn-secondary" onclick="retakePhotos()">🔄 Ulangi</button>
+            <button class="btn-primary" onclick="downloadResult()">⬇️ Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
